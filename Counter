@@ -1,0 +1,29 @@
+# solidity4
+Blockchain base
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Counter {
+    uint256 public count;        // شمارنده عمومی (همه می‌توانند بخوانند)
+
+    // Constructor (اجرا هنگام دیپلوی)
+    constructor() {
+        count = 0;
+    }
+
+    // افزایش شمارنده
+    function increment() public {
+        count += 1;
+    }
+
+    // کاهش شمارنده
+    function decrement() public {
+        require(count > 0, "شمارنده نمی‌تواند منفی شود!");
+        count -= 1;
+    }
+
+    // ریست کردن شمارنده
+    function reset() public {
+        count = 0;
+    }
+}
